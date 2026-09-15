@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio Exhaustiva - App Vacunación Escolar VMobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --teal-accent: #0d9488;
+            --teal-light: #14b8a6;
+            --teal-glow: rgba(20, 184, 166, 0.15);
+            --blue-accent: #3b82f6;
+            --purple-accent: #8b5cf6;
+            --amber-accent: #f59e0b;
+            --rose-accent: #f43f5e;
+            --emerald-accent: #10b981;
+            --border-color: #334155;
+            --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 320px;
+            background-color: #0b1120;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: var(--teal-light);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .search-box {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.875rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--teal-light);
+            box-shadow: 0 0 0 3px var(--teal-glow);
+        }
+
+        .nav-list {
+            list-style: none;
+            overflow-y: auto;
+            flex: 1;
+            padding: 12px;
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            font-weight: 700;
+            padding: 12px 12px 6px 12px;
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .nav-link.active {
+            background-color: var(--teal-accent);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .nav-badge {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            font-family: var(--font-mono);
+        }
+
+        /* Main Content */
+        main {
+            margin-left: 320px;
+            flex: 1;
+            padding: 32px 40px;
+            max-width: 1400px;
+        }
+
+        .top-hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .top-hero h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .top-hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 900px;
+            line-height: 1.6;
+        }
+
+        .architecture-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .arch-badge {
+            background: rgba(13, 148, 136, 0.15);
+            border: 1px solid var(--teal-accent);
+            color: var(--teal-light);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Diagrams & Maps */
+        .diagram-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 36px;
+        }
+
+        .diagram-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--teal-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .flow-node {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            position: relative;
+        }
+
+        .flow-node-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .flow-node-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .flow-node-actions {
+            font-size: 0.75rem;
+            color: var(--teal-light);
+            font-family: var(--font-mono);
+            background: rgba(20, 184, 166, 0.1);
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        /* Screen Detail Card */
+        .screen-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            scroll-margin-top: 32px;
+            transition: border-color 0.2s;
+        }
+
+        .screen-card:hover {
+            border-color: var(--teal-accent);
+        }
+
+        .screen-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .screen-title-area h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .screen-subtitle {
+            font-size: 0.9rem;
+            color: var(--teal-light);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .screen-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: var(--font-mono);
+        }
+
+        .tag-activity { background: rgba(59, 130, 246, 0.2); color: var(--blue-accent); border: 1px solid var(--blue-accent); }
+        .tag-fragment { background: rgba(139, 92, 246, 0.2); color: var(--purple-accent); border: 1px solid var(--purple-accent); }
+        .tag-api { background: rgba(16, 185, 129, 0.2); color: var(--emerald-accent); border: 1px solid var(--emerald-accent); }
+
+        .purpose-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-left: 4px solid var(--teal-accent);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 24px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables for UI Elements & Endpoints */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        th {
+            background-color: #0f172a;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: var(--bg-card-hover);
+        }
+
+        .code-inline {
+            font-family: var(--font-mono);
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--amber-accent);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .code-link {
+            font-family: var(--font-mono);
+            color: var(--teal-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .code-link:hover {
+            text-decoration: underline;
+        }
+
+        .verb-get { background: rgba(16, 185, 129, 0.2); color: var(--emerald-accent); padding: 2px 6px; border-radius: 4px; font-weight: bold; font-family: var(--font-mono); font-size: 0.75rem; }
+        .verb-post { background: rgba(59, 130, 246, 0.2); color: var(--blue-accent); padding: 2px 6px; border-radius: 4px; font-weight: bold; font-family: var(--font-mono); font-size: 0.75rem; }
+        .verb-put { background: rgba(245, 158, 11, 0.2); color: var(--amber-accent); padding: 2px 6px; border-radius: 4px; font-weight: bold; font-family: var(--font-mono); font-size: 0.75rem; }
+
+        /* Grid for Code Locations & ViewModel */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            aside { width: 260px; }
+            main { margin-left: 260px; padding: 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .info-card {
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .info-card h4 {
+            font-size: 0.95rem;
+            color: var(--teal-light);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .info-list {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .info-list li strong {
+            color: #fff;
+        }
+
+        /* Fast defense / Quiz box */
+        .defense-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid var(--purple-accent);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .defense-box h4 {
+            color: var(--purple-accent);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .defense-box p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="sidebar-header">
+            <h1>💉 Vacunación Escolar</h1>
+            <p>Guía de Estudio & Código Fuente</p>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar botón, endpoint, clase...">
+        </div>
+        <ul class="nav-list">
+            <li class="nav-section-title">Visión General</li>
+            <li class="nav-item"><a href="#mapa-flujo" class="nav-link active">🗺️ Mapa de Navegación</a></li>
+            <li class="nav-section-title">Vistas & Pantallas</li>
+            <li class="nav-item"><a href="#view-login" class="nav-link"><span>🔑 Login</span><span class="nav-badge">Activity</span></a></li>
+            <li class="nav-item"><a href="#view-main" class="nav-link"><span>🏠 Main & Drawer</span><span class="nav-badge">Activity</span></a></li>
+            <li class="nav-item"><a href="#view-perfil" class="nav-link"><span>👤 Perfil Agente</span><span class="nav-badge">Fragment</span></a></li>
+            <li class="nav-item"><a href="#view-escuelas" class="nav-link"><span>🏫 Escuelas</span><span class="nav-badge">Fragment</span></a></li>
+            <li class="nav-item"><a href="#view-alumnos" class="nav-link"><span>👨‍🎓 Alumnos Padrón</span><span class="nav-badge">Fragment</span></a></li>
+            <li class="nav-item"><a href="#view-registrar" class="nav-link"><span>💉 Registrar Vacuna</span><span class="nav-badge">Fragment</span></a></li>
+            <li class="nav-item"><a href="#view-historial" class="nav-link"><span>📜 Carnet / Historial</span><span class="nav-badge">Fragment</span></a></li>
+            <li class="nav-item"><a href="#view-logout" class="nav-link"><span>🚪 Cerrar Sesión</span><span class="nav-badge">Fragment</span></a></li>
+            <li class="nav-section-title">Infraestructura</li>
+            <li class="nav-item"><a href="#view-apiclient" class="nav-link"><span>🌐 ApiClient & JWT</span><span class="nav-badge">Retrofit</span></a></li>
+            <li class="nav-item"><a href="#view-simulador" class="nav-link"><span>🎓 Preguntas de Examen</span><span class="nav-badge">Defensa</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Container -->
+    <main>
+        <!-- Hero Header -->
+        <div class="top-hero">
+            <h2>Guía Maestra para Exposición y Evaluación</h2>
+            <p>
+                Esta guía detalla exhaustivamente cada vista, cada botón, cada caja de texto, los métodos Java/Kotlin invocados, la arquitectura MVVM con LiveData, la navegación con Jetpack Navigation y los endpoints de API Retrofit consumidos. Utilízala para ubicar cualquier elemento en vivo durante la demostración de la aplicación.
+            </p>
+            <div class="architecture-badges">
+                <span class="arch-badge">MVVM (Model-View-ViewModel)</span>
+                <span class="arch-badge">Retrofit 2 + Gson</span>
+                <span class="arch-badge">Jetpack Navigation Graph</span>
+                <span class="arch-badge">ViewBinding</span>
+                <span class="arch-badge">JWT Bearer Auth</span>
+                <span class="arch-badge">SharedPreferences Cache</span>
+            </div>
+        </div>
+
+        <!-- Navigation Flowchart Map -->
+        <div id="mapa-flujo" class="diagram-card">
+            <h3>🗺️ Conexión y Flujo entre Vistas de la App</h3>
+            <div class="flow-grid">
+                <div class="flow-node">
+                    <div class="flow-node-title">1. LoginActivity</div>
+                    <div class="flow-node-desc">Punto de entrada. Pide Email y Password. Valida sesión con JWT o redirige.</div>
+                    <div class="flow-node-actions">➔ Abre MainActivity (Clear Stack)</div>
+                </div>
+                <div class="flow-node">
+                    <div class="flow-node-title">2. MainActivity & Drawer</div>
+                    <div class="flow-node-desc">Contenedor principal con Toolbar y Drawer Lateral. Carga Header de Usuario.</div>
+                    <div class="flow-node-actions">➔ Controla NavHostFragment</div>
+                </div>
+                <div class="flow-node">
+                    <div class="flow-node-title">3. EscuelasFragment</div>
+                    <div class="flow-node-desc">Listado de escuelas con buscador. Al hacer clic en "Ver Alumnos", pasa la Escuela.</div>
+                    <div class="flow-node-actions">➔ Bundle: Escuela ➔ AlumnosFragment</div>
+                </div>
+                <div class="flow-node">
+                    <div class="flow-node-title">4. AlumnosFragment</div>
+                    <div class="flow-node-desc">Padrón paginado con filtros por Turno y Grado. Acciones por alumno.</div>
+                    <div class="flow-node-actions">➔ Bundle: Alumno ➔ Registrar / Historial</div>
+                </div>
+                <div class="flow-node">
+                    <div class="flow-node-title">5. RegistrarVacunaFragment</div>
+                    <div class="flow-node-desc">Carga vacuna, dosis, fecha y obs. Posee autocompletado predictivo si entra directo.</div>
+                    <div class="flow-node-actions">➔ POST Api ➔ navigateUp()</div>
+                </div>
+                <div class="flow-node">
+                    <div class="flow-node-title">6. HistorialVacunasFragment</div>
+                    <div class="flow-node-desc">Carnet Virtual del Alumno. Muestra dosis aplicadas en RecyclerView.</div>
+                    <div class="flow-node-actions">➔ GET Api Registros por Alumno</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 1: LOGIN ACTIVITY -->
+        <div id="view-login" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>1. LoginActivity (Pantalla de Autenticación)</h3>
+                    <div class="screen-subtitle">Acceso inicial de Agentes Sanitarios con validación de credenciales JWT</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-activity">Activity</span>
+                    <span class="tag tag-api">POST api/Login</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> Ofrece la interfaz de inicio de sesión para el personal de salud. Comprueba si existe un token JWT válido guardado previamente en <code class="code-inline">SharedPreferences</code> para ingresar automáticamente. Permite ingresar email y contraseña, autentica con el servidor y navega a la pantalla principal (<code class="code-inline">MainActivity</code>) destruyendo la pila de navegación previa.
+            </div>
+
+            <div class="section-subtitle">🔘 Componentes UI y Acciones del Usuario</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente / ID XML</th>
+                            <th>Tipo de View</th>
+                            <th>Evento / Listener</th>
+                            <th>Qué hace y qué Método llama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">etEmail</span></td>
+                            <td>TextInputEditText</td>
+                            <td>Entrada de Texto</td>
+                            <td>Recibe el correo del usuario (ej: <i>agente@salud.gov</i>). Obtenido en <code class="code-inline">binding.etEmail.getText()</code> (L52).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">etPassword</span></td>
+                            <td>TextInputEditText</td>
+                            <td>Entrada de Texto</td>
+                            <td>Recibe la clave. Oculta caracteres con <code class="code-inline">passwordToggleEnabled</code> (L111). Obtenido en L53.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">btnLogin</span></td>
+                            <td>Button</td>
+                            <td>setOnClickListener (L51)</td>
+                            <td>Invoca <code class="code-inline">viewModel.login(email, password)</code> (L54). Deshabilitado mientras <code class="code-inline">cargando == true</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">pbLoading</span></td>
+                            <td>ProgressBar</td>
+                            <td>LiveData Observer (L35)</td>
+                            <td>Se vuelve <code class="code-inline">VISIBLE</code> al comunicarse con el servidor y <code class="code-inline">GONE</code> al finalizar.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">tvSupport</span></td>
+                            <td>TextView</td>
+                            <td>setOnClickListener (L57)</td>
+                            <td>Muestra un mensaje Toast amigable para contacto con Soporte Técnico.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>📡 Endpoints API Invocados</h4>
+                    <ul class="info-list">
+                        <li><span class="verb-post">POST</span> <span class="code-inline">api/Login</span> (L48 ApiClient)<br>Envía objeto JSON <code class="code-inline">LoginRequest(email, password)</code>. Devuelve <code class="code-inline">LoginResponse(token, usuario)</code>.</li>
+                        <li><span class="verb-post">POST</span> <span class="code-inline">api/Login/login</span> (L52 ApiClient)<br>Fallback FormUrlEncoded con <code class="code-inline">@Field("Email")</code> y <code class="code-inline">@Field("Password")</code>.</li>
+                        <li><span class="verb-get">GET</span> <span class="code-inline">api/Usuarios/perfil</span> (L55 ApiClient)<br>Utilizado en <code class="code-inline">validarSesion()</code> para comprobar si el token almacenado sigue vigente.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>🧠 ViewModel & Estado (LoginViewModel)</h4>
+                    <ul class="info-list">
+                        <li><strong>resultadoValidacion:</strong> Notifica si la sesión es válida (1) para navegar a Main, o inválida (2).</li>
+                        <li><strong>cargando:</strong> Boolean LiveData para controlar la visibilidad del ProgressBar y estado del botón.</li>
+                        <li><strong>mensaje:</strong> String LiveData para desplegar alertas mediante <code class="code-inline">Toast</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 20px;">
+                <h4>📂 Archivos y Ubicación Exacta en Código</h4>
+                <ul class="info-list">
+                    <li>Vista Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/login/LoginActivity.java" class="code-link">LoginActivity.java</a> (L14 - L64)</li>
+                    <li>Lógica / ViewModel: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/login/LoginViewModel.java" class="code-link">LoginViewModel.java</a> (L23 - L165)</li>
+                    <li>Diseño Layout XML: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/res/layout/activity_login.xml" class="code-link">activity_login.xml</a> (L1 - L181)</li>
+                </ul>
+            </div>
+
+            <div class="defense-box">
+                <h4>🎯 ¿Qué responder si te preguntan en vivo por esta pantalla?</h4>
+                <p>
+                    <i>"Esta es la pantalla de Login. En <code class="code-inline">onCreate()</code> llamamos a <code class="code-inline">viewModel.validarSesion()</code> que busca el token JWT en <code class="code-inline">SharedPreferences</code>. Si no hay token o caducó, el usuario ingresa sus datos y el botón Login ejecuta <code class="code-inline">viewModel.login()</code>. Este método hace una llamada asíncrona mediante Retrofit al endpoint <code class="code-inline">POST api/Login</code>. Al recibir el token, lo guarda usando <code class="code-inline">ApiClient.crearToken()</code> y nos redirige a la <code class="code-inline">MainActivity</code> borrando el Login del stack para que no vuelva atrás con el botón retroceso."</i>
+                </p>
+            </div>
+        </div>
+
+        <!-- VIEW 2: MAIN ACTIVITY & DRAWER -->
+        <div id="view-main" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>2. MainActivity & Navigation Drawer</h3>
+                    <div class="screen-subtitle">Contenedor principal de la aplicación, Toolbar y Menú Desplegable Lateral</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-activity">Activity</span>
+                    <span class="tag tag-fragment">NavHostFragment</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> Actúa como el host central para Jetpack Navigation. Alberga el menú de navegación lateral (<code class="code-inline">NavigationView</code>), la barra superior (<code class="code-inline">Toolbar</code>) y el <code class="code-inline">NavHostFragment</code> donde se cargan dinámicamente todas las vistas fragmentarias. Mantiene en el header del menú el nombre y correo del agente logueado.
+            </div>
+
+            <div class="section-subtitle">🔘 Componentes y Cabecera del Drawer</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente / ID XML</th>
+                            <th>Tipo de View</th>
+                            <th>Ubicación Layout</th>
+                            <th>Qué hace</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">drawerLayout</span></td>
+                            <td>DrawerLayout</td>
+                            <td>activity_main.xml (L2)</td>
+                            <td>Contenedor que permite deslizar el menú lateral desde el borde izquierdo.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">nav_host_fragment...</span></td>
+                            <td>NavHostFragment</td>
+                            <td>content_main.xml (L9)</td>
+                            <td>Área central donde se renderizan los fragments (<code class="code-inline">mobile_navigation.xml</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">tvHeaderName</span></td>
+                            <td>TextView</td>
+                            <td>nav_header_main.xml (L27)</td>
+                            <td>Muestra el nombre completo del agente en el header del menú. Seteado en L54 de MainActivity.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">tvHeaderEmail</span></td>
+                            <td>TextView</td>
+                            <td>nav_header_main.xml (L35)</td>
+                            <td>Muestra el email del agente sanitario. Seteado en L55 de MainActivity.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>🔗 Grafo de Navegación (mobile_navigation.xml)</h4>
+                    <ul class="info-list">
+                        <li><strong>startDestination:</strong> <code class="code-inline">@id/nav_perfil</code> (Abre Perfil por defecto).</li>
+                        <li><strong>Destinos del Drawer:</strong> Perfil, Escuelas, Alumnos, Registrar Vacuna, Historial, Logout.</li>
+                        <li><strong>Acciones Directas:</strong><br>
+                            - <code class="code-inline">action_nav_escuelas_to_nav_alumnos</code><br>
+                            - <code class="code-inline">action_nav_alumnos_to_nav_registrar_vacuna</code><br>
+                            - <code class="code-inline">action_nav_alumnos_to_nav_historial</code>
+                        </li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>🧠 MainActivityViewModel</h4>
+                    <ul class="info-list">
+                        <li><strong>cargarUsuarioHeader():</strong> (L35) Lee primero de caché local (<code class="code-inline">ApiClient.obtenerUsuario</code>) para visualización instantánea y luego consulta a <code class="code-inline">GET api/Usuarios/perfil</code> para refrescar.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 20px;">
+                <h4>📂 Archivos y Ubicación Exacta en Código</h4>
+                <ul class="info-list">
+                    <li>Contenedor Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/MainActivity.java" class="code-link">MainActivity.java</a> (L16 - L68)</li>
+                    <li>ViewModel Header: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/MainActivityViewModel.java" class="code-link">MainActivityViewModel.java</a> (L18 - L61)</li>
+                    <li>Grafo XML: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/res/navigation/mobile_navigation.xml" class="code-link">mobile_navigation.xml</a> (L1 - L66)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- VIEW 3: PERFIL FRAGMENT -->
+        <div id="view-perfil" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>3. PerfilFragment (Mi Perfil de Agente Sanitario)</h3>
+                    <div class="screen-subtitle">Visualización y modificación editable de los datos del profesional de salud</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-fragment">Fragment</span>
+                    <span class="tag tag-api">GET & PUT api/Usuarios</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> Muestra la ficha profesional del agente sanitario autenticado (Nombre, Apellido, DNI, Matrícula Profesional, Email, Teléfono y Foto de Perfil). Al pulsar "Editar Perfil", habilita los campos de entrada y el botón flotante para cambiar la imagen de avatar. Al pulsar "Guardar Cambios", envía la actualización al servidor backend mediante un endpoint <code class="code-inline">PUT</code> y actualiza la caché local.
+            </div>
+
+            <div class="section-subtitle">🔘 Componentes UI y Controles Editables</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente / ID XML</th>
+                            <th>Tipo de View</th>
+                            <th>Comportamiento en Edición</th>
+                            <th>Qué hace y Método Invocado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">ivPerfilAvatar</span></td>
+                            <td>ImageView</td>
+                            <td>Carga vía Glide URL remota/local</td>
+                            <td>Renderiza la foto de perfil del agente (<code class="code-inline">Glide.with().load()</code> L38, L74).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">fabCambiarFoto</span></td>
+                            <td>FloatingActionButton</td>
+                            <td>VISIBLE solo si <code class="code-inline">editando == true</code></td>
+                            <td>Abre el selector de imágenes del sistema (<code class="code-inline">Intent.ACTION_GET_CONTENT</code> L130).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">etNombrePerfil</span> ... <span class="code-inline">etTelefonoPerfil</span></td>
+                            <td>EditText (6 campos)</td>
+                            <td><code class="code-inline">setEnabled(editando)</code> (L105-110)</td>
+                            <td>Permiten modificar los datos personales cuando se activa el modo edición.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">btnModificarPerfil</span></td>
+                            <td>Button</td>
+                            <td>Texto conmuta: "Editar Perfil" / "Guardar Cambios"</td>
+                            <td>Al hacer clic (L135), llama a <code class="code-inline">viewModel.toggleEditarOGuardar(usuarioActual)</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">pbPerfil</span></td>
+                            <td>ProgressBar</td>
+                            <td>VISIBLE durante petición</td>
+                            <td>Muestra el estado de carga al consultar/actualizar el perfil en la API.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>📡 Endpoints API Invocados</h4>
+                    <ul class="info-list">
+                        <li><span class="verb-get">GET</span> <span class="code-inline">api/Usuarios/perfil</span> (L56 ApiClient)<br>Obtiene el objeto <code class="code-inline">Usuario</code> completo del servidor. Si falla red, usa fallback mock (L135 PerfilViewModel).</li>
+                        <li><span class="verb-put">PUT</span> <span class="code-inline">api/Usuarios/editar</span> (L59 ApiClient)<br>Envía el objeto <code class="code-inline">Usuario</code> modificado en el Body de la petición HTTP.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>🧠 ViewModel & Estado (PerfilViewModel)</h4>
+                    <ul class="info-list">
+                        <li><strong>editando:</strong> LiveData Boolean que conmuta la propiedad <code class="code-inline">setEnabled</code> de los EditText y visibilidad del FAB.</li>
+                        <li><strong>textoBoton:</strong> LiveData String que actualiza dinámicamente la etiqueta del botón principal.</li>
+                        <li><strong>toggleEditarOGuardar():</strong> Alterna entre modo lectura y modo guardado (L86).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 20px;">
+                <h4>📂 Archivos y Ubicación Exacta en Código</h4>
+                <ul class="info-list">
+                    <li>Fragment Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/perfil/PerfilFragment.java" class="code-link">PerfilFragment.java</a> (L26 - L160)</li>
+                    <li>ViewModel Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/perfil/PerfilViewModel.java" class="code-link">PerfilViewModel.java</a> (L19 - L153)</li>
+                    <li>Diseño Layout XML: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/res/layout/fragment_perfil.xml" class="code-link">fragment_perfil.xml</a> (L1 - L283)</li>
+                </ul>
+            </div>
+
+            <div class="defense-box">
+                <h4>🎯 ¿Qué responder si te preguntan en vivo por esta pantalla?</h4>
+                <p>
+                    <i>"En el PerfilFragment mostramos la información del agente sanitario. Usamos el patrón MVVM con ViewBinding. Al cargar la vista, <code class="code-inline">obtenerPerfil()</code> consulta la API vía Retrofit y Glide carga la imagen. Los campos <code class="code-inline">EditText</code> están inhabilitados inicialmente. Cuando el usuario toca 'Editar Perfil', el ViewModel cambia el LiveData <code class="code-inline">editando</code> a true, habilitando los campos y mostrando el botón flotante para cambiar la foto. Al tocar 'Guardar Cambios', se ejecuta un <code class="code-inline">PUT api/Usuarios/editar</code> que persiste los datos en la base de datos."</i>
+                </p>
+            </div>
+        </div>
+
+        <!-- VIEW 4: ESCUELAS FRAGMENT -->
+        <div id="view-escuelas" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>4. EscuelasFragment (Listado e Instituciones)</h3>
+                    <div class="screen-subtitle">Selección de la escuela donde se desarrolla el operativo de vacunación escolar</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-fragment">Fragment</span>
+                    <span class="tag tag-api">GET api/Escuelas</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> Presenta el catálogo de instituciones educativas asignadas al operativo. Posee un buscador reactivo que filtra por nombre o dirección a medida que se escribe. Al seleccionar una escuela o presionar "Ver Alumnos", navega hacia la vista de Alumnos filtrando el padrón exclusivamente para dicha institución.
+            </div>
+
+            <div class="section-subtitle">🔘 Componentes UI y RecyclerView</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente / ID XML</th>
+                            <th>Tipo de View</th>
+                            <th>Evento / Listener</th>
+                            <th>Qué hace y Método Invocado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">etBuscarEscuela</span></td>
+                            <td>EditText</td>
+                            <td>addTextChangedListener (L62)</td>
+                            <td>Llama a <code class="code-inline">viewModel.buscarEscuelas(s.toString())</code> en tiempo real.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">rvEscuelas</span></td>
+                            <td>RecyclerView</td>
+                            <td>EscuelaAdapter (L43)</td>
+                            <td>Despliega las tarjetas de escuelas con <code class="code-inline">LinearLayoutManager</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">btnVerAlumnos</span></td>
+                            <td>Button (en item_escuela)</td>
+                            <td>setOnClickListener (L56 Adapter)</td>
+                            <td>Invoca <code class="code-inline">listener.onVerAlumnosClick(escuela)</code> para navegar a Alumnos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>📡 Endpoints API Invocados</h4>
+                    <ul class="info-list">
+                        <li><span class="verb-get">GET</span> <span class="code-inline">api/Escuelas</span> (L62 ApiClient)<br>Retorna la lista completa de escuelas (<code class="code-inline">List&lt;Escuela&gt;</code>). Fallback a escuelas mock si no hay servidor.</li>
+                        <li><span class="verb-get">GET</span> <span class="code-inline">api/Escuelas/buscar</span> (L65 ApiClient)<br>Busca por query param <code class="code-inline">?q={query}</code>.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>🚀 Navegación y Argumentos</h4>
+                    <ul class="info-list">
+                        <li><strong>Acción XML:</strong> <code class="code-inline">action_nav_escuelas_to_nav_alumnos</code> (L13 mobile_navigation.xml)</li>
+                        <li><strong>Parámetro Transferido:</strong> <code class="code-inline">Bundle.putSerializable("escuela", escuela)</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 20px;">
+                <h4>📂 Archivos y Ubicación Exacta en Código</h4>
+                <ul class="info-list">
+                    <li>Fragment Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/escuelas/EscuelasFragment.java" class="code-link">EscuelasFragment.java</a> (L23 - L83)</li>
+                    <li>ViewModel Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/escuelas/EscuelasViewModel.java" class="code-link">EscuelasViewModel.java</a> (L22 - L135)</li>
+                    <li>Adapter Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/escuelas/EscuelaAdapter.java" class="code-link">EscuelaAdapter.java</a> (L15 - L72)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- VIEW 5: ALUMNOS FRAGMENT -->
+        <div id="view-alumnos" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>5. AlumnosFragment (Padrón de Alumnos Paginado)</h3>
+                    <div class="screen-subtitle">Nómina de alumnos matriculados con filtros combinados y paginación</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-fragment">Fragment</span>
+                    <span class="tag tag-api">GET api/Alumnos</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> Es la pantalla principal de gestión de pacientes. Muestra los alumnos matriculados en una escuela seleccionada o en el padrón general. Permite filtrar simultáneamente por Búsqueda de Texto (DNI/Nombre), Turno (Mañana/Tarde) y Grado (1° a 6°). Dispone de controles de paginación servidor y dos acciones directas por cada alumno: "Registrar Vacuna" y "Ver Carnet".
+            </div>
+
+            <div class="section-subtitle">🔘 Filtros, Paginación y Botones de Acción</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente / ID XML</th>
+                            <th>Tipo de View</th>
+                            <th>Evento / Trigger</th>
+                            <th>Qué hace y Método Invocado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">etBuscarAlumno</span></td>
+                            <td>EditText</td>
+                            <td>TextWatcher (L99)</td>
+                            <td>Llama a <code class="code-inline">viewModel.buscarAlumnos(query)</code> al escribir DNI o Nombre.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">spTurno</span></td>
+                            <td>Spinner</td>
+                            <td>OnItemSelectedListener (L121)</td>
+                            <td>Filtra por "Mañana" / "Tarde" invocando <code class="code-inline">viewModel.setTurnoFiltro()</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">spGrado</span></td>
+                            <td>Spinner</td>
+                            <td>OnItemSelectedListener (L135)</td>
+                            <td>Filtra por "1er Grado", etc., invocando <code class="code-inline">viewModel.setGradoFiltro()</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">btnPaginaAnterior / Siguiente</span></td>
+                            <td>Button (‹ / ›)</td>
+                            <td>setOnClickListener (L96, L97)</td>
+                            <td>Llaman a <code class="code-inline">viewModel.paginaAnterior()</code> y <code class="code-inline">paginaSiguiente()</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">btnRegistrarVacuna</span></td>
+                            <td>Button (en item_alumno)</td>
+                            <td>setOnClickListener (L55 Adapter)</td>
+                            <td>Abre RegistrarVacunaFragment pasando el <code class="code-inline">Alumno</code> en un Bundle (L60).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">btnVerHistorial</span></td>
+                            <td>Button (en item_alumno)</td>
+                            <td>setOnClickListener (L61 Adapter)</td>
+                            <td>Abre HistorialVacunasFragment pasando el <code class="code-inline">Alumno</code> en un Bundle (L67).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>📡 Endpoint API Paginado</h4>
+                    <ul class="info-list">
+                        <li><span class="verb-get">GET</span> <span class="code-inline">api/Alumnos</span> (L68 ApiClient)<br>Parámetros: <code class="code-inline">@Query("pagina")</code>, <code class="code-inline">@Query("q")</code>, <code class="code-inline">@Query("escuelaId")</code>, <code class="code-inline">@Query("turno")</code>, <code class="code-inline">@Query("grado")</code>.<br>Retorna DTO wrapper <code class="code-inline">RespuestaAlumnos</code> conteniendo <code class="code-inline">resultados</code> y <code class="code-inline">totalPaginas</code>.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>📂 Archivos y Ubicación</h4>
+                    <ul class="info-list">
+                        <li>Fragment Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/alumnos/AlumnosFragment.java" class="code-link">AlumnosFragment.java</a> (L26 - L150)</li>
+                        <li>ViewModel Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/alumnos/AlumnosViewModel.java" class="code-link">AlumnosViewModel.java</a> (L24 - L167)</li>
+                        <li>Adapter Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/alumnos/AlumnoAdapter.java" class="code-link">AlumnoAdapter.java</a> (L14 - L81)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="defense-box">
+                <h4>🎯 ¿Qué responder si te preguntan en vivo por los filtros y la paginación?</h4>
+                <p>
+                    <i>"El AlumnosFragment implementa filtrado reactivo y paginación desde el servidor. Cuando el usuario cambia un Spinner o escribe en el buscador, el ViewModel limpia el índice a página 1 y hace una consulta HTTP GET a <code class="code-inline">api/Alumnos</code> pasando todos los parámetros concatenados en la URL (@Query). Retrofit nos devuelve un objeto <code class="code-inline">RespuestaAlumnos</code> que contiene la sublista para esa página y el número total de páginas, actualizando los LiveData que refrescan el RecyclerView y la etiqueta de página."</i>
+                </p>
+            </div>
+        </div>
+
+        <!-- VIEW 6: REGISTRAR VACUNA FRAGMENT -->
+        <div id="view-registrar" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>6. RegistrarVacunaFragment (Carga de Dosis)</h3>
+                    <div class="screen-subtitle">Formulario oficial de aplicación de vacunas con buscador predictivo o selección previa</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-fragment">Fragment</span>
+                    <span class="tag tag-api">POST api/RegistrosVacunacion</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> Permite asentar la aplicación de una dosis de vacuna a un alumno. Si se accede desde la tarjeta de un alumno específico, la información del paciente se bloquea y muestra en una tarjeta destacada. Si se entra desde el Menú Drawer lateral, despliega un <code class="code-inline">AutoCompleteTextView</code> con autocompletado predictivo. Permite elegir la vacuna del catálogo, la dosis (1ra, 2da, Refuerzo), la fecha mediante un <code class="code-inline">DatePickerDialog</code> nativo y observaciones. Al guardar, vuelve automáticamente a la vista anterior.
+            </div>
+
+            <div class="section-subtitle">🔘 Formulario, AutoComplete y DatePicker</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente / ID XML</th>
+                            <th>Tipo de View</th>
+                            <th>Evento / Interacción</th>
+                            <th>Qué hace y Método Invocado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">actvBuscarAlumno</span></td>
+                            <td>AutoCompleteTextView</td>
+                            <td>addTextChangedListener (L71)</td>
+                            <td>Ejecuta <code class="code-inline">viewModel.buscarAlumnosPredictivo(s)</code> para mostrar opciones sugeridas al escribir DNI/Nombre.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">cardPacienteSeleccionado</span></td>
+                            <td>MaterialCardView</td>
+                            <td>Visibilidad Dinámica</td>
+                            <td>Muestra el paciente elegido (<code class="code-inline">tvPacienteNombre</code> y <code class="code-inline">tvPacienteEscuelaGrado</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">spVacunas</span></td>
+                            <td>Spinner</td>
+                            <td>Adaptador con Vacunas</td>
+                            <td>Carga el catálogo (Sabin, SRP, DTP, Varicela, VPH) traído de <code class="code-inline">GET api/Vacunas</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">rgDosis</span> (rb1ra, rb2da, rbRefuerzo)</td>
+                            <td>RadioGroup / RadioButton</td>
+                            <td>getCheckedRadioButtonId()</td>
+                            <td>Determina el entero de dosis (1 = 1ra Dosis, 2 = 2da Dosis, 3 = Refuerzo).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">etFechaAplicacion</span></td>
+                            <td>TextInputEditText</td>
+                            <td>setOnClickListener (L107)</td>
+                            <td>Despliega un <code class="code-inline">DatePickerDialog</code> modal para seleccionar la fecha de aplicación.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">etObservaciones</span></td>
+                            <td>TextInputEditText</td>
+                            <td>Entrada Multilínea</td>
+                            <td>Comentarios o notas de reacciones adversas inmediatas.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">btnGuardarRegistro</span></td>
+                            <td>Button</td>
+                            <td>setOnClickListener (L143)</td>
+                            <td>Valida campos, arma el objeto <code class="code-inline">RegistroVacunacion</code> e invoca <code class="code-inline">viewModel.guardarRegistro()</code>. Al tener éxito, ejecuta <code class="code-inline">navigateUp()</code> (L140).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>📡 Endpoints API Invocados</h4>
+                    <ul class="info-list">
+                        <li><span class="verb-get">GET</span> <span class="code-inline">api/Vacunas</span> (L77 ApiClient)<br>Obtiene el catálogo oficial de vacunas del Ministerio de Salud.</li>
+                        <li><span class="verb-post">POST</span> <span class="code-inline">api/RegistrosVacunacion</span> (L86 ApiClient)<br>Envía el objeto JSON <code class="code-inline">RegistroVacunacion</code> conteniendo <code class="code-inline">alumnoID</code>, <code class="code-inline">vacunaID</code>, <code class="code-inline">numeroDosis</code>, <code class="code-inline">fechaAplicacion</code> y <code class="code-inline">observaciones</code>.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>📂 Archivos y Ubicación</h4>
+                    <ul class="info-list">
+                        <li>Fragment Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/registrar/RegistrarVacunaFragment.java" class="code-link">RegistrarVacunaFragment.java</a> (L31 - L181)</li>
+                        <li>ViewModel Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/registrar/RegistrarVacunaViewModel.java" class="code-link">RegistrarVacunaViewModel.java</a> (L25 - L202)</li>
+                        <li>Layout XML: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/res/layout/fragment_registrar_vacuna.xml" class="code-link">fragment_registrar_vacuna.xml</a> (L1 - L284)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="defense-box">
+                <h4>🎯 ¿Qué responder si te preguntan en vivo cómo se asienta la vacuna?</h4>
+                <p>
+                    <i>"En el RegistrarVacunaFragment construimos un DTO <code class="code-inline">RegistroVacunacion</code>. Tomamos las claves primarias <code class="code-inline">alumnoID</code> del paciente seleccionado y <code class="code-inline">vacunaID</code> de la opción elegida en el Spinner de vacunas, el número de dosis mapeado desde el RadioGroup, la fecha formateada en <code class="code-inline">yyyy-MM-dd</code> y las observaciones. Al tocar 'Guardar Registro', el ViewModel envía un <code class="code-inline">POST api/RegistrosVacunacion</code> con el token Bearer en el Header. Si la API responde OK, un observer del LiveData <code class="code-inline">registroExitoso</code> detecta el éxito y ejecuta <code class="code-inline">NavController.navigateUp()</code> para volver a la pantalla previa automáticamente."</i>
+                </p>
+            </div>
+        </div>
+
+        <!-- VIEW 7: HISTORIAL VACUNAS FRAGMENT -->
+        <div id="view-historial" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>7. HistorialVacunasFragment (Carnet Virtual)</h3>
+                    <div class="screen-subtitle">Historial cronológico de inmunizaciones aplicadas a un estudiante</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-fragment">Fragment</span>
+                    <span class="tag tag-api">GET api/RegistrosVacunacion/alumno/{id}</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> Representa el Carnet Virtual de Vacunación del alumno. Muestra los datos filiatorios del alumno en la cabecera (Nombre, DNI y Escuela) y un RecyclerView con la lista histórica de todas las dosis de vacunas que le han sido administradas (Vacuna, N° Dosis, Fecha y Observaciones del agente).
+            </div>
+
+            <div class="section-subtitle">🔘 Cabecera de Carnet y Listado de Historial</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente / ID XML</th>
+                            <th>Tipo de View</th>
+                            <th>Qué representa / Muestra</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">tvHistorialAlumnoNombre</span></td>
+                            <td>TextView</td>
+                            <td>Muestra el Nombre y Apellido completo del alumno.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">tvHistorialAlumnoDni</span></td>
+                            <td>TextView</td>
+                            <td>Muestra el DNI formateado del estudiante.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">tvHistorialEscuela</span></td>
+                            <td>TextView</td>
+                            <td>Muestra el nombre de la institución escolar a la que pertenece.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">rvHistorial</span></td>
+                            <td>RecyclerView</td>
+                            <td>Despliega las tarjetas de dosis con <code class="code-inline">HistorialAdapter</code>. Muestra badge de dosis (1ra, 2da, Refuerzo).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">tvSinRegistros</span></td>
+                            <td>TextView</td>
+                            <td>VISIBLE si la lista devuelta por el servidor está vacía.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <h4>📡 Endpoint API Invocado</h4>
+                    <ul class="info-list">
+                        <li><span class="verb-get">GET</span> <span class="code-inline">api/RegistrosVacunacion/alumno/{alumnoId}</span> (L80 ApiClient)<br>Devuelve <code class="code-inline">List&lt;RegistroVacunacion&gt;</code> filtrado por el ID del alumno recibido en el bundle.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>📂 Archivos y Ubicación</h4>
+                    <ul class="info-list">
+                        <li>Fragment Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/historial/HistorialVacunasFragment.java" class="code-link">HistorialVacunasFragment.java</a> (L19 - L80)</li>
+                        <li>ViewModel Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/historial/HistorialVacunasViewModel.java" class="code-link">HistorialVacunasViewModel.java</a> (L24 - L92)</li>
+                        <li>Adapter Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/historial/HistorialAdapter.java" class="code-link">HistorialAdapter.java</a> (L14 - L66)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 8: LOGOUT FRAGMENT -->
+        <div id="view-logout" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>8. LogoutFragment (Cierre de Sesión Seguro)</h3>
+                    <div class="screen-subtitle">Destrucción de token de sesión y retorno a la pantalla de Login</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-fragment">Fragment</span>
+                    <span class="tag tag-activity">AlertDialog</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Qué hace en la app?</strong> No posee layout XML propio. Al ser pulsado en el menú Drawer, despliega inmediatamente un diálogo nativo de confirmación (<code class="code-inline">AlertDialog</code>). Si el usuario confirma, borra las SharedPreferences (token JWT y caché de usuario) llamando a <code class="code-inline">ApiClient.eliminarToken()</code> y redirige al <code class="code-inline">LoginActivity</code> reiniciando la pila de actividades.
+            </div>
+
+            <div class="info-card">
+                <h4>📂 Archivos y Ubicación</h4>
+                <ul class="info-list">
+                    <li>Fragment Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/logout/LogoutFragment.java" class="code-link">LogoutFragment.java</a> (L15 - L44)</li>
+                    <li>ViewModel Java: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/ui/logout/LogoutViewModel.java" class="code-link">LogoutViewModel.java</a> (L13 - L28)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- INFRASTRUCTURE: API CLIENT -->
+        <div id="view-apiclient" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>9. ApiClient & Gestión de Tokens JWT (SharedPreferences)</h3>
+                    <div class="screen-subtitle">Capa centralizada de comunicación HTTP Retrofit 2 y persistencia local</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-api">Retrofit Singleton</span>
+                    <span class="tag tag-activity">SharedPreferences</span>
+                </div>
+            </div>
+
+            <div class="purpose-box">
+                <strong>¿Cómo está estructurado el motor de red?</strong> La clase <code class="code-inline">ApiClient</code> configura el cliente Retrofit 2 apuntando a la URL base <code class="code-inline">http://10.0.2.2:5000/</code> (IP especial del emulador Android para conectar al localhost del backend). Maneja la conversión JSON con <code class="code-inline">GsonConverterFactory</code> y maneja el almacenamiento del JWT en un archivo XML privado de preferencias (<code class="code-inline">token.xml</code>).
+            </div>
+
+            <div class="section-subtitle">📡 Resumen Completo de Métodos de la Interfaz Retrofit</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Método de Interfaz</th>
+                            <th>Verbo HTTP</th>
+                            <th>Ruta Endpoint</th>
+                            <th>Parámetros y Claves Header</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-inline">login(@Body LoginRequest)</span></td>
+                            <td><span class="verb-post">POST</span></td>
+                            <td>api/Login</td>
+                            <td>Body JSON con email y password. Retorna token y usuario.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">getPerfil(@Header auth)</span></td>
+                            <td><span class="verb-get">GET</span></td>
+                            <td>api/Usuarios/perfil</td>
+                            <td>Header <code class="code-inline">Authorization: Bearer {token}</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">actualizarPerfil(auth, usuario)</span></td>
+                            <td><span class="verb-put">PUT</span></td>
+                            <td>api/Usuarios/editar</td>
+                            <td>Header Auth + Body JSON <code class="code-inline">Usuario</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">getEscuelas(auth)</span></td>
+                            <td><span class="verb-get">GET</span></td>
+                            <td>api/Escuelas</td>
+                            <td>Header Auth. Retorna <code class="code-inline">List&lt;Escuela&gt;</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">buscarEscuelas(auth, q)</span></td>
+                            <td><span class="verb-get">GET</span></td>
+                            <td>api/Escuelas/buscar</td>
+                            <td>Query param <code class="code-inline">?q={texto}</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">getAlumnos(auth, pag, q, esc, tur, gra)</span></td>
+                            <td><span class="verb-get">GET</span></td>
+                            <td>api/Alumnos</td>
+                            <td>Queries opcionales de filtro y página. Retorna <code class="code-inline">RespuestaAlumnos</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">getVacunas(auth)</span></td>
+                            <td><span class="verb-get">GET</span></td>
+                            <td>api/Vacunas</td>
+                            <td>Catálogo oficial de vacunas.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">getRegistrosPorAlumno(auth, alumnoId)</span></td>
+                            <td><span class="verb-get">GET</span></td>
+                            <td>api/RegistrosVacunacion/alumno/{id}</td>
+                            <td>Path param <code class="code-inline">alumnoId</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-inline">registrarVacunacion(auth, registro)</span></td>
+                            <td><span class="verb-post">POST</span></td>
+                            <td>api/RegistrosVacunacion</td>
+                            <td>Body JSON <code class="code-inline">RegistroVacunacion</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-card">
+                <h4>📂 Archivo del Cliente API</h4>
+                <p>Ubicación: <a href="file:///C:/Users/Usuario/Documents/GitHub/VacunacionVMobile/app/src/main/java/com/example/vacunacionvmobile/request/ApiClient.java" class="code-link">ApiClient.java</a> (L31 - L131)</p>
+            </div>
+        </div>
+
+        <!-- QUIZ / SIMULADOR DE EXAMEN -->
+        <div id="view-simulador" class="screen-card">
+            <div class="screen-header">
+                <div class="screen-title-area">
+                    <h3>10. Guía Rápida de Defensa para la Evaluación</h3>
+                    <div class="screen-subtitle">Preguntas probables del docente y respuestas de máxima solvencia técnica</div>
+                </div>
+                <div class="screen-tags">
+                    <span class="tag tag-activity">Defensa Oral</span>
+                </div>
+            </div>
+
+            <div class="defense-box" style="margin-bottom: 16px;">
+                <h4>❓ P1: "¿Cómo se comunican los Fragments con las actividades y entre sí?"</h4>
+                <p>
+                    <strong>Respuesta:</strong> <i>"Utilizamos el componente oficial Jetpack Navigation Graph (<code class="code-inline">mobile_navigation.xml</code>). La <code class="code-inline">MainActivity</code> alberga un <code class="code-inline">NavHostFragment</code>. Para pasar datos entre fragmentos (por ejemplo, de EscuelasFragment a AlumnosFragment, o de AlumnosFragment a RegistrarVacunaFragment), creamos un <code class="code-inline">Bundle</code>, colocamos el objeto serializable (<code class="code-inline">putSerializable("escuela", escuela)</code>) y llamamos a <code class="code-inline">Navigation.findNavController(view).navigate(R.id.action_..., bundle)</code>."</i>
+                </p>
+            </div>
+
+            <div class="defense-box" style="margin-bottom: 16px;">
+                <h4>❓ P2: "¿Dónde está implementado el patrón MVVM y para qué sirve?"</h4>
+                <p>
+                    <strong>Respuesta:</strong> <i>"Cada vista (Fragment o Activity) tiene su propio ViewModel correspondiente (<code class="code-inline">LoginViewModel</code>, <code class="code-inline">PerfilViewModel</code>, <code class="code-inline">AlumnosViewModel</code>, etc.). La vista solo se encarga del renderizado gráfico y de capturar eventos del usuario, mientras que el ViewModel gestiona la lógica de negocio y las llamadas a la API. La comunicación entre el ViewModel y la Vista es reactiva mediante objetos <code class="code-inline">LiveData</code> que la Vista observa (<code class="code-inline">observe(getViewLifecycleOwner(), ...)</code>). Esto evita fugas de memoria y mantiene la interfaz sincronizada con el estado."</i>
+                </p>
+            </div>
+
+            <div class="defense-box" style="margin-bottom: 16px;">
+                <h4>❓ P3: "¿Cómo aseguran las peticiones HTTP y cómo se maneja la autenticación?"</h4>
+                <p>
+                    <strong>Respuesta:</strong> <i>"Usamos autenticación basada en Tokens JWT. Al hacer login exitoso, el servidor emite una cadena JWT que guardamos en <code class="code-inline">SharedPreferences</code> mediante <code class="code-inline">ApiClient.crearToken()</code> agregando el prefijo 'Bearer '. En cada llamada posterior en Retrofit, enviamos dicho token en el header HTTP <code class="code-inline">@Header("Authorization")</code>. Si el servidor responde HTTP 401 Unauthorized, borramos el token con <code class="code-inline">ApiClient.eliminarToken()</code> y redirigimos al usuario al Login."</i>
+                </p>
+            </div>
+
+            <div class="defense-box">
+                <h4>❓ P4: "¿Qué pasa si se pierde la conexión a internet durante el operativo?"</h4>
+                <p>
+                    <strong>Respuesta:</strong> <i>"Los ViewModels cuentan con mecanismos de tolerancia a fallos. Si la llamada de Retrofit entra al callback <code class="code-inline">onFailure()</code> o el backend local está inactivo, el ViewModel recupera los datos guardados en la caché local de <code class="code-inline">SharedPreferences</code> o carga datos de respaldo (mocks), garantizando que el agente pueda seguir operando y mostrando la aplicación en vivo sin interrupciones."</i>
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Interactive Live Search Script
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.screen-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (query === '' || text.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+
+        // Smooth Active Link highlight
+        const links = document.querySelectorAll('.nav-link');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

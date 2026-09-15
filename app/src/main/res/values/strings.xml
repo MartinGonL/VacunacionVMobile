@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Vacunación Escolar</string>
+
+    <!-- Navigation Titles -->
+    <string name="menu_escuelas">Escuelas</string>
+    <string name="menu_alumnos">Alumnos</string>
+    <string name="menu_registrar_vacuna">Registrar Vacuna</string>
+    <string name="menu_historial">Historial de Vacunas</string>
+    <string name="menu_perfil">Perfil Agente</string>
+    <string name="menu_logout">Cerrar Sesión</string>
+
+    <!-- Actions -->
+    <string name="action_login">INGRESAR</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_register_vaccine">Registrar Vacuna</string>
+    <string name="action_view_history">Ver Carnet / Historial</string>
+    <string name="action_save">GUARDAR REGISTRO</string>
+
+    <!-- Navigation Header -->
+    <string name="nav_header_title">Operativo Escuelas</string>
+    <string name="nav_header_subtitle">Portal de Agentes Sanitarios</string>
+</resources>

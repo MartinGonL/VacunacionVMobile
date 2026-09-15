@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/blue_slate_50"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvCarnetTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Carnet Virtual de Vacunación"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/blue_slate_900" />
+
+    <!-- Patient Details Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="3dp"
+        app:strokeColor="@color/blue_slate_200"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvHistorialAlumnoNombre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pérez, Juan"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/blue_slate_900" />
+
+            <TextView
+                android:id="@+id/tvHistorialAlumnoDni"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DNI: 45.123.456"
+                android:textSize="13sp"
+                android:textColor="@color/blue_slate_500"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/tvHistorialEscuela"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Escuela N° 17 'Polo Godoy'"
+                android:textSize="13sp"
+                android:textColor="@color/teal_700"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Historial de Dosis Aplicadas"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="@color/blue_slate_800" />
+
+    <ProgressBar
+        android:id="@+id/pbHistorial"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="32dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvSinRegistros"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="No hay registros de vacunación cargados para este alumno."
+        android:textColor="@color/blue_slate_500"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvHistorial"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
+
+</LinearLayout>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/nav_perfil">
+
+    <fragment
+        android:id="@+id/nav_escuelas"
+        android:name="com.example.vacunacionvmobile.ui.escuelas.EscuelasFragment"
+        android:label="@string/menu_escuelas"
+        tools:layout="@layout/fragment_escuelas">
+        <action
+            android:id="@+id/action_nav_escuelas_to_nav_alumnos"
+            app:destination="@id/nav_alumnos" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_alumnos"
+        android:name="com.example.vacunacionvmobile.ui.alumnos.AlumnosFragment"
+        android:label="@string/menu_alumnos"
+        tools:layout="@layout/fragment_alumnos">
+        <action
+            android:id="@+id/action_nav_alumnos_to_nav_registrar_vacuna"
+            app:destination="@id/nav_registrar_vacuna" />
+        <action
+            android:id="@+id/action_nav_alumnos_to_nav_historial"
+            app:destination="@id/nav_historial" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_registrar_vacuna"
+        android:name="com.example.vacunacionvmobile.ui.registrar.RegistrarVacunaFragment"
+        android:label="@string/menu_registrar_vacuna"
+        tools:layout="@layout/fragment_registrar_vacuna">
+        <argument
+            android:name="alumno"
+            app:argType="com.example.vacunacionvmobile.modelo.Alumno"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_historial"
+        android:name="com.example.vacunacionvmobile.ui.historial.HistorialVacunasFragment"
+        android:label="@string/menu_historial"
+        tools:layout="@layout/fragment_historial_vacunas">
+        <argument
+            android:name="alumno"
+            app:argType="com.example.vacunacionvmobile.modelo.Alumno"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_perfil"
+        android:name="com.example.vacunacionvmobile.ui.perfil.PerfilFragment"
+        android:label="@string/menu_perfil"
+        tools:layout="@layout/fragment_perfil" />
+
+    <fragment
+        android:id="@+id/nav_logout"
+        android:name="com.example.vacunacionvmobile.ui.logout.LogoutFragment"
+        android:label="@string/menu_logout" />
+
+</navigation>
